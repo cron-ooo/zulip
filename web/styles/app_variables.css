@@ -1311,7 +1311,7 @@
 
     /* Compose box colors */
     --color-compose-box-background: light-dark(
-        hsl(232deg 30% 92%),
+        hsl(230.8deg 69.9% 63.5% / 18%),
         hsl(228deg 11% 17%)
     );
     --color-compose-message-content-background: light-dark(

@@ -1052,8 +1052,8 @@ msgid "Accept the Terms of Service"
 msgstr "Принять условия использования"
 
 #: templates/zerver/accounts_accept_terms.html
-msgid "Welcome to Zulip"
-msgstr "Добро пожаловать в Zulip"
+msgid "Welcome to Dom znaniy"
+msgstr "Добро пожаловать в «Дом знаний»"
 
 #: templates/zerver/accounts_accept_terms.html
 #: templates/zerver/create_user/accounts_home.html
@@ -1403,33 +1403,33 @@ msgstr ""
 
 #: templates/zerver/create_user/new_user_email_address_visibility.html
 msgid ""
-"Administrators of this Zulip organization will be able to see this email "
+"Administrators of this organization will be able to see this email "
 "address."
 msgstr ""
-"Администраторы этой организации Zulip смогут видеть данный адрес электронной "
+"Администраторы этой организации смогут видеть данный адрес электронной "
 "почты."
 
 #: templates/zerver/create_user/new_user_email_address_visibility.html
 msgid ""
-"Administrators and moderators of this Zulip organization will be able to see "
+"Administrators and moderators of this organization will be able to see "
 "this email address."
 msgstr ""
-"Администраторы и модераторы этой организации Zulip смогут видеть данный "
+"Администраторы и модераторы этой организации смогут видеть данный "
 "адрес электронной почты."
 
 #: templates/zerver/create_user/new_user_email_address_visibility.html
 msgid ""
-"Nobody in this Zulip organization will be able to see this email address."
+"Nobody in this organization will be able to see this email address."
 msgstr ""
-"Никто в этой организации Zulip не сможет видеть данный адрес электронной "
+"Никто в этой организации не сможет видеть данный адрес электронной "
 "почты."
 
 #: templates/zerver/create_user/new_user_email_address_visibility.html
 msgid ""
-"Other users in this Zulip organization will be able to see this email "
+"Other users in this organization will be able to see this email "
 "address."
 msgstr ""
-"Другие пользователи в этой организации Zulip смогут видеть данный адрес "
+"Другие пользователи в этой организации смогут видеть данный адрес "
 "электронной почты."
 
 #: templates/zerver/create_user/new_user_email_address_visibility.html
@@ -1707,8 +1707,8 @@ msgstr "Вы создали новую организацию Zulip: <b>%(realm_
 
 #: templates/zerver/emails/account_registered.html
 #: templates/zerver/emails/account_registered.txt
-msgid "Welcome to Zulip!"
-msgstr "Добро пожаловать в Zulip!"
+msgid "Welcome to Dom znaniy!"
+msgstr "Добро пожаловать в «Дом знаний»!"
 
 #: templates/zerver/emails/account_registered.html
 #, python-format
@@ -3628,8 +3628,8 @@ msgid "Invalid or expired login session."
 msgstr "Неверный или истекший сеанс."
 
 #: templates/zerver/login.html
-msgid "Log in to Zulip"
-msgstr "Войти в Zulip"
+msgid "Log in to Dom znaniy"
+msgstr "Войти в чат «Дом знаний»"
 
 #: templates/zerver/login.html
 msgid "You've already registered with this email address. Please log in below."

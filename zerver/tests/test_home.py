@@ -794,7 +794,7 @@ class HomeTest(ZulipTestCase):
         self.assertEqual(result.status_code, 200)
         self.assert_in_response("I agree to the", result)
         self.assert_in_response(
-            "Administrators of this Zulip organization will be able to see this email address.",
+            "Administrators of this organization will be able to see this email address.",
             result,
         )
 
@@ -851,7 +851,7 @@ class HomeTest(ZulipTestCase):
             result = self.client_get("/", dict(stream="Denmark"))
             self.assertEqual(result.status_code, 200)
             self.assert_in_response(
-                "Administrators of this Zulip organization will be able to see this email address.",
+                "Administrators of this organization will be able to see this email address.",
                 result,
             )
 

@@ -1,4 +1,4 @@
-{{ _('Welcome to Zulip!') }}
+{{ _('Welcome to Dom znaniy!') }}
 
 {% if realm_creation %}
     {% trans %}Congratulations, you have created a new Zulip organization: {{ realm_name }}.{% endtrans %}

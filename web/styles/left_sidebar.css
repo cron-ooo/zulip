@@ -1,3 +1,19 @@
+#left-sidebar,
+#left-sidebar-modal-content {
+    --color-text-active-narrow-filter: light-dark(
+        hsl(230.3deg 49.6% 49%),
+        hsl(0deg 0% 90%)
+    );
+    --color-background-active-narrow-filter: light-dark(
+        hsl(232deg 56% 94%),
+        color-mix(in srgb, hsl(0deg 0% 100%) 8%, hsl(0deg 0% 11%))
+    );
+    --color-background-hover-narrow-filter: light-dark(
+        hsl(0deg 0% 93%),
+        color-mix(in srgb, hsl(0deg 0% 97%) 8%, hsl(0deg 0% 11%))
+    );
+}
+
 .left-sidebar-title {
     color: var(--color-text-sidebar-heading);
     opacity: var(--opacity-sidebar-heading);

@@ -415,7 +415,7 @@ class AuthBackendTest(ZulipTestCase):
         self.assertEqual(result.status_code, 200)
         self.assert_in_response(realm.description, result)
         self.assert_in_response(realm.name, result)
-        self.assert_in_response("Log in to Zulip", result)
+        self.assert_in_response("Log in to Dom znaniy", result)
 
         data = dict(
             description=orjson.dumps("New realm description").decode(),
@@ -7919,6 +7919,46 @@ class TestJWTLogin(ZulipTestCase):
             result = self.client_post("/accounts/login/jwt/", data)
             self.assertEqual(result.status_code, 302)
             self.assert_logged_in_user_id(user_profile.id)
+
+    def test_domznaniy_first_login(self) -> None:
+        for label, domain, tos_version, expected_setup_screen in [
+            ("domznaniy", "chat-domznaniy.school", None, False),
+            ("another-domain", "example.com", None, True),
+            ("with-terms", "chat-domznaniy.school", "1.0", True),
+        ]:
+            with (
+                self.subTest(label=label),
+                self.settings(
+                    JWT_AUTH_KEYS={"zulip": {"key": TEST_JWT_KEY, "algorithms": ["HS256"]}},
+                    TERMS_OF_SERVICE_VERSION=tos_version,
+                    FIRST_TIME_TERMS_OF_SERVICE_TEMPLATE=None,
+                ),
+            ):
+                user_profile = do_create_user(
+                    f"{label}@{domain}",
+                    None,
+                    get_realm("zulip"),
+                    "API User",
+                    tos_version=UserProfile.TOS_VERSION_BEFORE_FIRST_LOGIN,
+                    acting_user=None,
+                    email_address_visibility=UserProfile.EMAIL_ADDRESS_VISIBILITY_NOBODY,
+                )
+                token = jwt.encode({"email": user_profile.delivery_email}, TEST_JWT_KEY, "HS256")
+                result = self.client_post("/accounts/login/jwt/", {"token": token})
+                self.assertEqual(result.status_code, 302)
+                self.assert_logged_in_user_id(user_profile.id)
+                result = self.client_get("/")
+                self.assertEqual(result.status_code, 200)
+                self.assertEqual(b'id="accept_tos_button"' in result.content, expected_setup_screen)
+                user_profile.refresh_from_db()
+                self.assertEqual(
+                    user_profile.tos_version,
+                    UserProfile.TOS_VERSION_BEFORE_FIRST_LOGIN if expected_setup_screen else None,
+                )
+                self.assertEqual(
+                    user_profile.email_address_visibility,
+                    UserProfile.EMAIL_ADDRESS_VISIBILITY_NOBODY,
+                )
 
     def test_login_failure_when_email_is_missing(self) -> None:
         payload: dict[str, str] = {}

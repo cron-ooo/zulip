@@ -37,6 +37,7 @@ from confirmation.models import (
     render_confirmation_key_error,
 )
 from version import API_FEATURE_LEVEL, ZULIP_MERGE_BASE, ZULIP_VERSION
+from zerver.actions.user_settings import do_change_tos_version
 from zerver.context_processors import get_realm_from_request, login_context, zulip_default_context
 from zerver.decorator import do_login, log_view_func, process_client, require_post
 from zerver.forms import (
@@ -672,6 +673,13 @@ def remote_user_jwt(request: HttpRequest, *, token: str = "") -> HttpResponse:
         )
     else:
         assert isinstance(user_profile, UserProfile)
+        if (
+            settings.TERMS_OF_SERVICE_VERSION is None
+            and settings.FIRST_TIME_TERMS_OF_SERVICE_TEMPLATE is None
+            and user_profile.tos_version == UserProfile.TOS_VERSION_BEFORE_FIRST_LOGIN
+            and user_profile.delivery_email.lower().endswith("@chat-domznaniy.school")
+        ):
+            do_change_tos_version(user_profile, None, only_before_first_login=True)
         result = ExternalAuthResult(user_profile=user_profile)
 
     return login_or_register_remote_user(request, result)

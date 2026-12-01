@@ -86,10 +86,6 @@ html {
     }
 
     .logo {
-        .brand-logo path {
-            fill: hsl(223deg 6% 35%);
-        }
-
         .light {
             font-size: 0;
             opacity: 1;

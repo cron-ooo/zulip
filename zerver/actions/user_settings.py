@@ -311,7 +311,21 @@ def check_change_bot_full_name(
 
 
 @transaction.atomic(durable=True)
-def do_change_tos_version(user_profile: UserProfile, tos_version: str | None) -> None:
+def do_change_tos_version(
+    user_profile: UserProfile, tos_version: str | None, *, only_before_first_login: bool = False
+) -> None:
+    if (
+        only_before_first_login
+        and not UserProfile.objects.select_for_update()
+        .filter(
+            id=user_profile.id,
+            tos_version=UserProfile.TOS_VERSION_BEFORE_FIRST_LOGIN,
+            is_imported_stub=False,
+        )
+        .exists()
+    ):
+        return
+
     old_value = user_profile.tos_version
     user_profile.tos_version = tos_version
     user_profile.save(update_fields=["tos_version"])
